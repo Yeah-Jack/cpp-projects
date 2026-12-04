@@ -10,13 +10,17 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    widget.cpp
+    servercontroller.cpp \
+    servermodel.cpp \
+    serverview.cpp
 
 HEADERS += \
-    widget.h
+    servercontroller.h \
+    servermodel.h \
+    serverview.h
 
 FORMS += \
-    widget.ui
+    serverview.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
