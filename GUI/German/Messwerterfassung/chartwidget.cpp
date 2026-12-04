@@ -30,8 +30,8 @@ void ChartWidget::paintEvent(QPaintEvent *) {
   painter.setRenderHint(QPainter::Antialiasing);
   int anzahlWerte = (int)messwerte.size();
 
-  // Abstaende zwischen Widget-Rand und eigentlicher Zeichenflaeche,
-  // damit Platz fuer die Achsenbeschriftung bleibt.
+  // Abstände zwischen Widget-Rand und eigentlicher Zeichenfläche,
+  // damit Platz für die Achsenbeschriftung bleibt.
   int randLinks = 45;
   int randRechts = 15;
   int randOben = 35;
@@ -41,7 +41,7 @@ void ChartWidget::paintEvent(QPaintEvent *) {
                         width() - randLinks - randRechts,
                         height() - randOben - randUnten);
 
-  // Rahmen um die Zeichenflaeche
+  // Rahmen um die Zeichenfläche
   painter.setPen(QPen(Qt::black, 1));
   painter.drawRect(zeichenbereich);
 
@@ -51,7 +51,7 @@ void ChartWidget::paintEvent(QPaintEvent *) {
     return;
   }
 
-  // Kleinsten und groessten Messwert suchen
+  // Kleinsten und grössten Messwert suchen
   int minWert = messwerte[0];
   int maxWert = messwerte[0];
   for (int i = 1; i < anzahlWerte; i++) {
@@ -103,7 +103,7 @@ void ChartWidget::paintEvent(QPaintEvent *) {
     }
   }
 
-  // Messwerte als Linie zeichnen: jeden Punkt mit dem naechsten verbinden
+  // Messwerte als Linie zeichnen: jeden Punkt mit dem nächsten verbinden
   painter.setPen(QPen(QColor(30, 110, 200), 2));
   for (int i = 0; i + 1 < anzahlWerte; i++) {
     QPointF punkt1 = berechnePunkt(i, messwerte[i], minWert, wertBereich,
