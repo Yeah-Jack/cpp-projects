@@ -1,8 +1,6 @@
 #ifndef SERVERCONTROLLER_H
 #define SERVERCONTROLLER_H
 
-#include <QObject>
-#include <QString>
 #include "servermodel.h"
 #include "serverview.h"
 

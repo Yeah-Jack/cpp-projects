@@ -1,10 +1,6 @@
 #ifndef CLIENTMODEL_H
 #define CLIENTMODEL_H
 
-#include <QAbstractSocket>
-#include <QByteArray>
-#include <QObject>
-#include <QString>
 #include <QTcpSocket>
 
 class ClientModel : public QObject

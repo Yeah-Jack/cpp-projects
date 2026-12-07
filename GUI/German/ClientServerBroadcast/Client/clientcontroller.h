@@ -1,8 +1,6 @@
 #ifndef CLIENTCONTROLLER_H
 #define CLIENTCONTROLLER_H
 
-#include <QObject>
-#include <QString>
 #include "clientmodel.h"
 #include "clientview.h"
 

@@ -2,8 +2,6 @@
 #define SERVERVIEW_H
 
 #include "ui_serverview.h"
-#include <QString>
-#include <QWidget>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

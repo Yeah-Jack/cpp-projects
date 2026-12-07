@@ -1,11 +1,6 @@
 #ifndef SERVERMODEL_H
 #define SERVERMODEL_H
 
-#include <QByteArray>
-#include <QHostAddress>
-#include <QList>
-#include <QObject>
-#include <QString>
 #include <QTcpServer>
 #include <QTcpSocket>
 
