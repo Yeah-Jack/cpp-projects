@@ -1,8 +1,8 @@
 #include "serverview.h"
 
 /**
- * @brief Baut das Fenster auf und verbindet die Buttons.
- * @param parent Das Eltern-Widget.
+ * @brief Baut das Fenster auf und verbindet die Buttons
+ * @param parent Das Eltern-Widget
  */
 ServerView::ServerView(QWidget *parent)
     : QWidget(parent), ui(new Ui::ServerView)
@@ -18,13 +18,13 @@ ServerView::ServerView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche.
+ * @brief Löscht die Oberfläche
  */
 ServerView::~ServerView() { delete ui; }
 
 /**
- * @brief Hängt eine Zeile an den Chat an.
- * @param message Die anzuzeigende Zeile.
+ * @brief Hängt eine Zeile an den Chat an
+ * @param message Die anzuzeigende Zeile
  */
 void ServerView::showMessage(const QString &message)
 {
@@ -32,8 +32,8 @@ void ServerView::showMessage(const QString &message)
 }
 
 /**
- * @brief Zeigt eine Fehlermeldung an.
- * @param message Der Fehlertext.
+ * @brief Zeigt eine Fehlermeldung an
+ * @param message Der Fehlertext
  */
 void ServerView::showError(const QString &message)
 {
@@ -41,12 +41,12 @@ void ServerView::showError(const QString &message)
 }
 
 /**
- * @brief Leert das Eingabefeld für Nachrichten.
+ * @brief Leert das Eingabefeld für Nachrichten
  */
 void ServerView::clearMessageInput() { ui->edtSendText->clear(); }
 
 /**
- * @brief Reicht einen Klick an den Controller weiter.
+ * @brief Reicht einen Klick an den Controller weiter
  */
 void ServerView::onStartClicked()
 {
@@ -54,7 +54,7 @@ void ServerView::onStartClicked()
 }
 
 /**
- * @brief Reicht einen Klick an den Controller weiter.
+ * @brief Reicht einen Klick an den Controller weiter
  */
 void ServerView::onSendClicked()
 {

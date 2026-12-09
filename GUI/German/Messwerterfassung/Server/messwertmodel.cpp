@@ -1,8 +1,8 @@
 #include "messwertmodel.h"
 
 /**
- * @brief Liefert die 100 fest eingetragenen Messwerte.
- * @return Liste mit genau 100 Werten.
+ * @brief Liefert die 100 fest eingetragenen Messwerte
+ * @return Liste mit genau 100 Werten
  */
 QList<int> MesswertModel::festeWerte() {
     QList<int> werte = {18, 19, 21, 21, 21, 22, 22, 26, 23, 27, 27, 24, 25, 25, 27,
@@ -16,8 +16,8 @@ QList<int> MesswertModel::festeWerte() {
 }
 
 /**
- * @brief Erzeugt zufällige Zufallswerten.
- * @return Liste mit 40 bis 100 Zufallswerten.
+ * @brief Erzeugt zufällige Zufallswerten
+ * @return Liste mit 40 bis 100 Zufallswerten
  */
 QList<int> MesswertModel::zufallsWerte() {
     QList<int> werte;

@@ -1,8 +1,8 @@
 #include "clientview.h"
 
 /**
- * @brief Baut das Fenster auf und verbindet die Buttons.
- * @param parent Das Eltern-Widget.
+ * @brief Baut das Fenster auf und verbindet die Buttons
+ * @param parent Das Eltern-Widget
  */
 ClientView::ClientView(QWidget *parent)
     : QWidget(parent), ui(new Ui::ClientView) {
@@ -18,7 +18,7 @@ ClientView::ClientView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche.
+ * @brief Löscht die Oberfläche
  */
 ClientView::~ClientView()
 {
@@ -26,8 +26,8 @@ ClientView::~ClientView()
 }
 
 /**
- * @brief Hängt eine Zeile an den Chat an.
- * @param message Die anzuzeigende Zeile.
+ * @brief Hängt eine Zeile an den Chat an
+ * @param message Die anzuzeigende Zeile
  */
 void ClientView::showMessage(const QString &message)
 {
@@ -35,8 +35,8 @@ void ClientView::showMessage(const QString &message)
 }
 
 /**
- * @brief Zeigt eine Fehlermeldung an.
- * @param message Der Fehlertext.
+ * @brief Zeigt eine Fehlermeldung an
+ * @param message Der Fehlertext
  */
 void ClientView::showError(const QString &message)
 {
@@ -44,7 +44,7 @@ void ClientView::showError(const QString &message)
 }
 
 /**
- * @brief Leert das Eingabefeld für Nachrichten.
+ * @brief Leert das Eingabefeld für Nachrichten
  */
 void ClientView::clearMessageInput()
 {
@@ -52,7 +52,7 @@ void ClientView::clearMessageInput()
 }
 
 /**
- * @brief Reicht einen Klick an den Controller weiter.
+ * @brief Reicht einen Klick an den Controller weiter
  */
 void ClientView::onConnectClicked()
 {
@@ -60,7 +60,7 @@ void ClientView::onConnectClicked()
 }
 
 /**
- * @brief Reicht einen Klick an den Controller weiter.
+ * @brief Reicht einen Klick an den Controller weiter
  */
 void ClientView::onSendClicked()
 {
