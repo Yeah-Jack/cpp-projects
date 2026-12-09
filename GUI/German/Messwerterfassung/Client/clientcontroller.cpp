@@ -33,9 +33,10 @@ ClientController::ClientController(ClientModel *model, ClientWidget *view,
  * @param adresse Der Text aus dem Feld "Server-Adresse"
  * @param portText Der Text aus dem Feld "Port"
  */
-void ClientController::verbinden(const QString &adresse, const QString &portText) {
-  QString server = adresse
-                       .trimmed(); // Leerzeichen am Anfang und Ende entfernen
+void ClientController::verbinden(const QString &adresse,
+                                 const QString &portText) {
+  QString server =
+      adresse.trimmed(); // Leerzeichen am Anfang und Ende entfernen
   if (server.isEmpty()) {
     view->zeigeFehler(
         "Bitte eine Server-Adresse eingeben, zum Beispiel 127.0.0.1.");

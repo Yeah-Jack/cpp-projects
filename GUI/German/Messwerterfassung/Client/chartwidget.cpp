@@ -15,7 +15,8 @@ ChartWidget::ChartWidget(QWidget *parent) : QWidget(parent) {
  * @param kleinster Der kleinste Messwert
  * @param groesster Der größte Messwert
  */
-void ChartWidget::setzeMesswerte(const QList<int> &werte, int kleinster, int groesster) {
+void ChartWidget::setzeMesswerte(const QList<int> &werte, int kleinster,
+                                 int groesster) {
   messwerte = werte;
   minWert = kleinster;
   maxWert = groesster;

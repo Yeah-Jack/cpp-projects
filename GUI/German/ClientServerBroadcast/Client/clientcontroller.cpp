@@ -5,8 +5,7 @@
  * @param model Das Model des Clients
  * @param view Die View des Clients
  */
-ClientController::ClientController(ClientModel *model, ClientView *view)
-{
+ClientController::ClientController(ClientModel *model, ClientView *view) {
   myModel = model;
   myView = view;
 
@@ -30,8 +29,8 @@ ClientController::ClientController(ClientModel *model, ClientView *view)
  * @param host Eingabe "Server"
  * @param portText Eingabe "Port"
  */
-void ClientController::onConnectRequested(const QString &host, const QString &portText)
-{
+void ClientController::onConnectRequested(const QString &host,
+                                          const QString &portText) {
   QString serverAddress = host.trimmed();
 
   if (serverAddress.isEmpty()) {
@@ -78,16 +77,14 @@ void ClientController::onSendRequested(const QString &text) {
 /**
  * @brief Meldet in der View, dass die Verbindung zum Server hergestellt ist
  */
-void ClientController::onConnected()
-{
+void ClientController::onConnected() {
   myView->showMessage("[Info] Verbindung zum Server hergestellt.");
 }
 
 /**
  * @brief Meldet in der View, dass die Verbindung getrennt wurde
  */
-void ClientController::onDisconnected()
-{
+void ClientController::onDisconnected() {
   myView->showMessage("[Info] Verbindung zum Server getrennt.");
 }
 
@@ -95,8 +92,7 @@ void ClientController::onDisconnected()
  * @brief Zeigt die Nachrichten vom Server an
  * @param message Die Nachricht mit Absender
  */
-void ClientController::onMessageReceived(const QString &message)
-{
+void ClientController::onMessageReceived(const QString &message) {
   myView->showMessage(message);
 }
 
@@ -104,7 +100,6 @@ void ClientController::onMessageReceived(const QString &message)
  * @brief Zeigt Fehler an (hoffentlich keine)
  * @param errorText Beschreibung des Fehlers
  */
-void ClientController::onError(const QString &errorText)
-{
+void ClientController::onError(const QString &errorText) {
   myView->showMessage("[Fehler] " + errorText);
 }

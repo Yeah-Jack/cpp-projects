@@ -5,8 +5,7 @@
  * @param parent Das Eltern-Widget
  */
 ServerView::ServerView(QWidget *parent)
-    : QWidget(parent), ui(new Ui::ServerView)
-{
+    : QWidget(parent), ui(new Ui::ServerView) {
   ui->setupUi(this);
 
   connect(ui->btnStartServer, &QPushButton::clicked, this,
@@ -26,8 +25,7 @@ ServerView::~ServerView() { delete ui; }
  * @brief Hängt eine Zeile an den Chat an
  * @param message Die anzuzeigende Zeile
  */
-void ServerView::showMessage(const QString &message)
-{
+void ServerView::showMessage(const QString &message) {
   ui->edtReceiveText->appendPlainText(message);
 }
 
@@ -35,8 +33,7 @@ void ServerView::showMessage(const QString &message)
  * @brief Zeigt eine Fehlermeldung an
  * @param message Der Fehlertext
  */
-void ServerView::showError(const QString &message)
-{
+void ServerView::showError(const QString &message) {
   ui->edtReceiveText->appendPlainText("[Fehler] " + message);
 }
 
@@ -48,15 +45,13 @@ void ServerView::clearMessageInput() { ui->edtSendText->clear(); }
 /**
  * @brief Reicht einen Klick an den Controller weiter
  */
-void ServerView::onStartClicked()
-{
+void ServerView::onStartClicked() {
   emit startRequested(ui->edtPort->text(), ui->edtMaxClients->text());
 }
 
 /**
  * @brief Reicht einen Klick an den Controller weiter
  */
-void ServerView::onSendClicked()
-{
+void ServerView::onSendClicked() {
   emit sendRequested(ui->edtSendText->text());
 }

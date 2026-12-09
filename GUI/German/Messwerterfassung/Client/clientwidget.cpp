@@ -4,7 +4,8 @@
  * @brief Baut die Oberfläche aus der .ui-Datei auf
  * @param parent Eltern-Widget (beim Hauptfenster gibt es keins)
  */
-ClientWidget::ClientWidget(QWidget *parent) : QWidget(parent), ui(new Ui::ClientWidget) {
+ClientWidget::ClientWidget(QWidget *parent)
+    : QWidget(parent), ui(new Ui::ClientWidget) {
   ui->setupUi(this);
 }
 
@@ -19,7 +20,8 @@ ClientWidget::~ClientWidget() { delete ui; }
  * @param kleinster Der kleinste Messwert (kommt unten an den Rahmen)
  * @param groesster Der größte Messwert (kommt oben an den Rahmen)
  */
-void ClientWidget::zeigeMesswerte(const QList<int> &werte, int kleinster, int groesster) {
+void ClientWidget::zeigeMesswerte(const QList<int> &werte, int kleinster,
+                                  int groesster) {
   ui->chartWidget->setzeMesswerte(werte, kleinster, groesster);
 }
 

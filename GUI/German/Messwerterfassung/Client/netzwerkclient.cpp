@@ -31,7 +31,8 @@ void NetzwerkClient::verbinden(const QString &adresse, int port) {
 }
 
 /**
- * @brief Liest alle vollständig angekommenen Zeilen und holt die Messwerte heraus
+ * @brief Liest alle vollständig angekommenen Zeilen und holt die Messwerte
+ * heraus
  *
  * Wird aufgerufen, sobald neue Daten angekommen sind (Signal readyRead)
  * Zeilen, die nicht mit MESSWERTE beginnen, werden ignoriert

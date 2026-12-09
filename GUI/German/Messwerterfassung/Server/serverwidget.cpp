@@ -33,28 +33,27 @@
  * @brief Baut die Oberfläche aus der .ui-Datei auf
  * @param parent Eltern-Widget (beim Hauptfenster gibt es keins)
  */
-ServerWidget::ServerWidget(QWidget *parent) : QWidget(parent), ui(new Ui::ServerWidget) {
-    ui->setupUi(this);
+ServerWidget::ServerWidget(QWidget *parent)
+    : QWidget(parent), ui(new Ui::ServerWidget) {
+  ui->setupUi(this);
 
-    // Senden ist erst möglich, wenn der Server läuft
-    ui->btnFesteWerte->setEnabled(false);
-    ui->btnZufallsWerte->setEnabled(false);
+  // Senden ist erst möglich, wenn der Server läuft
+  ui->btnFesteWerte->setEnabled(false);
+  ui->btnZufallsWerte->setEnabled(false);
 }
 
 /**
  * @brief Gibt den Speicher der Oberfläche wieder frei
  */
-ServerWidget::~ServerWidget() {
-    delete ui;
-}
+ServerWidget::~ServerWidget() { delete ui; }
 
 /**
  * @brief Schreibt eine Zeile mit der aktuellen Uhrzeit ins Meldungsfenster
  * @param text Die Meldung
  */
 void ServerWidget::zeigeMeldung(const QString &text) {
-    QString uhrzeit = QTime::currentTime().toString("hh:mm:ss");
-    ui->edtMeldungen->appendPlainText(uhrzeit + "  " + text);
+  QString uhrzeit = QTime::currentTime().toString("hh:mm:ss");
+  ui->edtMeldungen->appendPlainText(uhrzeit + "  " + text);
 }
 
 /**
@@ -62,7 +61,7 @@ void ServerWidget::zeigeMeldung(const QString &text) {
  * @param text Beschreibung des Fehlers
  */
 void ServerWidget::zeigeFehler(const QString &text) {
-    QMessageBox::warning(this, "Fehler", text);
+  QMessageBox::warning(this, "Fehler", text);
 }
 
 /**
@@ -70,7 +69,7 @@ void ServerWidget::zeigeFehler(const QString &text) {
  * @param anzahl Anzahl der verbundenen Clients
  */
 void ServerWidget::zeigeAnzahlClients(int anzahl) {
-    ui->lblClients->setText("Verbundene Clients: " + QString::number(anzahl));
+  ui->lblClients->setText("Verbundene Clients: " + QString::number(anzahl));
 }
 
 /**
@@ -80,11 +79,11 @@ void ServerWidget::zeigeAnzahlClients(int anzahl) {
  * gestartet werden), die beiden Sende-Buttons werden freigegeben
  */
 void ServerWidget::zeigeServerGestartet() {
-    ui->edtPort->setEnabled(false);
-    ui->btnStarten->setEnabled(false);
-    ui->btnStarten->setText("Server läuft");
-    ui->btnFesteWerte->setEnabled(true);
-    ui->btnZufallsWerte->setEnabled(true);
+  ui->edtPort->setEnabled(false);
+  ui->btnStarten->setEnabled(false);
+  ui->btnStarten->setText("Server läuft");
+  ui->btnFesteWerte->setEnabled(true);
+  ui->btnZufallsWerte->setEnabled(true);
 }
 
 /**
@@ -94,20 +93,16 @@ void ServerWidget::zeigeServerGestartet() {
  * automatisch mit dem Signal "clicked" des Buttons "btnStarten"
  */
 void ServerWidget::on_btnStarten_clicked() {
-    // Der Text wird nur weitergegeben. Ob er gültig ist, prüft der Controller
-    emit startenGeklickt(ui->edtPort->text());
+  // Der Text wird nur weitergegeben. Ob er gültig ist, prüft der Controller
+  emit startenGeklickt(ui->edtPort->text());
 }
 
 /**
  * @brief Klick auf "100 feste Werte senden": meldet das dem Controller
  */
-void ServerWidget::on_btnFesteWerte_clicked() {
-    emit festeWerteGeklickt();
-}
+void ServerWidget::on_btnFesteWerte_clicked() { emit festeWerteGeklickt(); }
 
 /**
  * @brief Klick auf "Zufallswerte senden": meldet das dem Controller
  */
-void ServerWidget::on_btnZufallsWerte_clicked() {
-    emit zufallsWerteGeklickt();
-}
+void ServerWidget::on_btnZufallsWerte_clicked() { emit zufallsWerteGeklickt(); }
