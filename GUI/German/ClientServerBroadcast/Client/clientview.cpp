@@ -1,8 +1,8 @@
 #include "clientview.h"
 
 /**
- * @brief Baut das Fenster auf und verbindet die Buttons.
- * @param parent Das Eltern-Widget.
+ * @brief Baut das Fenster auf und verbindet die Buttons
+ * @param parent Das Eltern-Widget
  */
 ClientView::ClientView(QWidget *parent)
     : QWidget(parent), ui(new Ui::ClientView) {
@@ -18,51 +18,41 @@ ClientView::ClientView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche.
+ * @brief Löscht die Oberfläche
  */
-ClientView::~ClientView()
-{
-    delete ui;
+ClientView::~ClientView() { delete ui; }
+
+/**
+ * @brief Hängt eine Zeile an den Chat an
+ * @param message Die anzuzeigende Zeile
+ */
+void ClientView::showMessage(const QString &message) {
+  ui->edtReceiveText->appendPlainText(message);
 }
 
 /**
- * @brief Hängt eine Zeile an den Chat an.
- * @param message Die anzuzeigende Zeile.
+ * @brief Zeigt eine Fehlermeldung an
+ * @param message Der Fehlertext
  */
-void ClientView::showMessage(const QString &message)
-{
-    ui->edtReceiveText->appendPlainText(message);
-}
-
-/**
- * @brief Zeigt eine Fehlermeldung an.
- * @param message Der Fehlertext.
- */
-void ClientView::showError(const QString &message)
-{
+void ClientView::showError(const QString &message) {
   ui->edtReceiveText->appendPlainText("[Fehler] " + message);
 }
 
 /**
- * @brief Leert das Eingabefeld für Nachrichten.
+ * @brief Leert das Eingabefeld für Nachrichten
  */
-void ClientView::clearMessageInput()
-{
-    ui->edtSendText->clear();
+void ClientView::clearMessageInput() { ui->edtSendText->clear(); }
+
+/**
+ * @brief Reicht einen Klick an den Controller weiter
+ */
+void ClientView::onConnectClicked() {
+  emit connectRequested(ui->edtHost->text(), ui->edtPort->text());
 }
 
 /**
- * @brief Reicht einen Klick an den Controller weiter.
+ * @brief Reicht einen Klick an den Controller weiter
  */
-void ClientView::onConnectClicked()
-{
-    emit connectRequested(ui->edtHost->text(), ui->edtPort->text());
-}
-
-/**
- * @brief Reicht einen Klick an den Controller weiter.
- */
-void ClientView::onSendClicked()
-{
-    emit sendRequested(ui->edtSendText->text());
+void ClientView::onSendClicked() {
+  emit sendRequested(ui->edtSendText->text());
 }

@@ -1,12 +1,11 @@
 #include "servercontroller.h"
 
 /**
- * @brief Erstellt den Controller.
- * @param model Das Model des Servers.
- * @param view Die View des Servers.
+ * @brief Erstellt den Controller
+ * @param model Das Model des Servers
+ * @param view Die View des Servers
  */
-ServerController::ServerController(ServerModel *model, ServerView *view)
-{
+ServerController::ServerController(ServerModel *model, ServerView *view) {
   myModel = model;
   myView = view;
 
@@ -26,9 +25,9 @@ ServerController::ServerController(ServerModel *model, ServerView *view)
 }
 
 /**
- * @brief Prüft die Eingaben und startet den Server.
- * @param portText Eingabe "Port".
- * @param maxClientsText Eingabe "Max. Clients".
+ * @brief Prüft die Eingaben und startet den Server
+ * @param portText Eingabe "Port"
+ * @param maxClientsText Eingabe "Max. Clients"
  */
 void ServerController::onStartRequested(const QString &portText,
                                         const QString &maxClientsText) {
@@ -61,11 +60,10 @@ void ServerController::onStartRequested(const QString &portText,
 }
 
 /**
- * @brief Prüft den eingegebenen Text und schickt ihn an alle Clients.
- * @param text Der eingegebene Text.
+ * @brief Prüft den eingegebenen Text und schickt ihn an alle Clients
+ * @param text Der eingegebene Text
  */
-void ServerController::onSendRequested(const QString &text)
-{
+void ServerController::onSendRequested(const QString &text) {
   QString message = text.trimmed();
 
   if (!myModel->isRunning()) {
@@ -91,49 +89,46 @@ void ServerController::onSendRequested(const QString &text)
 }
 
 /**
- * @brief Meldet, dass sich ein neuer Client verbunden hat.
- * @param clientName Name des neuen Clients.
+ * @brief Meldet, dass sich ein neuer Client verbunden hat
+ * @param clientName Name des neuen Clients
  */
-void ServerController::onClientConnected(const QString &clientName)
-{
+void ServerController::onClientConnected(const QString &clientName) {
   myView->showMessage("[Info] " + clientName + " hat sich verbunden. " +
                       clientCountText());
 }
 
 /**
- * @brief Meldet, dass ein Client die Verbindung getrennt hat.
- * @param clientName Name des Clients.
+ * @brief Meldet, dass ein Client die Verbindung getrennt hat
+ * @param clientName Name des Clients
  */
-void ServerController::onClientDisconnected(const QString &clientName)
-{
+void ServerController::onClientDisconnected(const QString &clientName) {
   myView->showMessage("[Info] " + clientName +
                       " hat die Verbindung getrennt. " + clientCountText());
 }
 
 /**
- * @brief Zeigt die Nachrichten vom Client an.
- * @param message Die Nachricht mit Absender.
+ * @brief Zeigt die Nachrichten vom Client an
+ * @param message Die Nachricht mit Absender
  */
 void ServerController::onMessageReceived(const QString &message) {
   myView->showMessage(message);
 }
 
 /**
- * @brief Meldet in der View, dass ein Client abgelehnt wurde, weil der Server voll ist.
+ * @brief Meldet in der View, dass ein Client abgelehnt wurde, weil der Server
+ * voll ist
  */
-void ServerController::onClientRejected()
-{
+void ServerController::onClientRejected() {
   myView->showMessage(
       "[Info] Ein neuer Client wurde abgelehnt, weil der Server voll ist. " +
       clientCountText());
 }
 
 /**
- * @brief Erzeugt einen Text, wie viele Clients verbunden sind.
- * @return Text mit der aktuellen und der maximalen Anzahl an Clients.
+ * @brief Erzeugt einen Text, wie viele Clients verbunden sind
+ * @return Text mit der aktuellen und der maximalen Anzahl an Clients
  */
-QString ServerController::clientCountText() const
-{
+QString ServerController::clientCountText() const {
   return "(" + QString::number(myModel->clientCount()) + " von " +
          QString::number(myModel->maxClients()) + " Clients verbunden)";
 }
