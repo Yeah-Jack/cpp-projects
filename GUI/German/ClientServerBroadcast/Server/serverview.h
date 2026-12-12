@@ -1,7 +1,7 @@
 #ifndef SERVERVIEW_H
 #define SERVERVIEW_H
 
-#include "ui_serverview.h"
+#include <QWidget>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

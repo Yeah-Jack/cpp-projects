@@ -12,9 +12,7 @@ public:
   ChartWidget(QWidget *parent = nullptr);
 
   void setzeMesswerte(const QList<int> &werte, int kleinster, int groesster);
-
-protected:
-  void paintEvent(QPaintEvent *event) override;
+  void paintEvent(QPaintEvent *event);
 
 private:
   QList<int> messwerte;

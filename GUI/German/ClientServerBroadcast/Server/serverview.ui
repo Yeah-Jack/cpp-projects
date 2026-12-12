@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Chat-Server</string>
+   <string>Chat Server</string>
   </property>
   <widget class="QLabel" name="labelReceiveText">
    <property name="geometry">

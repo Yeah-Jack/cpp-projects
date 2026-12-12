@@ -43,8 +43,8 @@ void ServerController::onStartRequested(const QString &portText,
 
   if (maxClients < 1 || maxClients > clientLimit) {
     myView->showError(
-        "Ungültige Anzahl bei Max. Clients. Bitte eine Zahl von 1 bis " +
-        QString::number(clientLimit) + " eingeben.");
+        "Ungültige Anzahl bei max. Clients. Bitte gib eine Zahl von 1 bis " +
+        QString::number(clientLimit) + " ein.");
     return;
   }
 

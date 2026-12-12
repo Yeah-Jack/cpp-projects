@@ -1,7 +1,6 @@
 #ifndef CLIENTWIDGET_H
 #define CLIENTWIDGET_H
 
-#include "ui_clientwidget.h"
 #include <QMessageBox>
 #include <QWidget>
 

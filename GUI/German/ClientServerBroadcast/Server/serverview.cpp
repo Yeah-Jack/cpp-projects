@@ -1,4 +1,5 @@
 #include "serverview.h"
+#include "ui_serverview.h"
 
 /**
  * @brief Baut das Fenster auf und verbindet die Buttons

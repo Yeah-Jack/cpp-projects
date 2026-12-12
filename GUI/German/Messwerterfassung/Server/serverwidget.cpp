@@ -1,4 +1,5 @@
 #include "serverwidget.h"
+#include "ui_serverwidget.h"
 
 /**
  * @class ServerWidget

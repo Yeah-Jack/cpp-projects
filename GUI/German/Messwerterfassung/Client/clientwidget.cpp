@@ -1,4 +1,5 @@
 #include "clientwidget.h"
+#include "ui_clientwidget.h"
 
 /**
  * @brief Baut die Oberfläche aus der .ui-Datei auf

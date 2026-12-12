@@ -1,7 +1,7 @@
 #ifndef CLIENTVIEW_H
 #define CLIENTVIEW_H
 
-#include "ui_clientview.h"
+#include <QWidget>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

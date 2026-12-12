@@ -1,7 +1,6 @@
 #ifndef SERVERWIDGET_H
 #define SERVERWIDGET_H
 
-#include "ui_serverwidget.h"
 #include <QMessageBox>
 #include <QTime>
 #include <QWidget>

@@ -1,7 +1,8 @@
 #include "clientview.h"
+#include "ui_clientview.h"
 
 /**
- * @brief Baut das Fenster auf und verbindet die Buttons
+ * @brief Erstellt die Oberfläche und verbindet die Buttons
  * @param parent Das Eltern-Widget
  */
 ClientView::ClientView(QWidget *parent)
