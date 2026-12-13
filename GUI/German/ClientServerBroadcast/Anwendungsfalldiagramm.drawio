@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="4_zmczQL7Wba5odMW3Ub">
+    <mxGraphModel dx="1312" dy="905" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" parent="1" style="swimlane;startSize=36;fontStyle=1;fontSize=16;html=1;collapsible=0;fillColor=#F7F8FA;strokeColor=#D5DAE1;swimlaneFillColor=#FBFCFD;" value="Client Server Broadcast" vertex="1">
+          <mxGeometry height="544" width="900" x="220" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ucStart" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Server starten" vertex="1">
+          <mxGeometry height="80" width="210" x="40" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="ucStatus" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Meldungen ansehen" vertex="1">
+          <mxGeometry height="80" width="210" x="40" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="ucServerSend" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Nachricht an alle Clients senden" vertex="1">
+          <mxGeometry height="80" width="210" x="40" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="ucConnect" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Mit Server verbinden" vertex="1">
+          <mxGeometry height="80" width="210" x="650" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="ucReceive" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Nachrichten empfangen" vertex="1">
+          <mxGeometry height="80" width="210" x="650" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="ucSend" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Nachricht senden" vertex="1">
+          <mxGeometry height="80" width="210" x="650" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="ucCheck" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Eingaben prüfen" vertex="1">
+          <mxGeometry height="80" width="210" x="345" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="ucAccept" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Client annehmen und benennen" vertex="1">
+          <mxGeometry height="80" width="210" x="345" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="ucReject" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Verbindung ablehnen" vertex="1">
+          <mxGeometry height="80" width="210" x="345" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="ucBroadcast" parent="system" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="Nachricht an Clients verteilen" vertex="1">
+          <mxGeometry height="80" width="210" x="345" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="i1" edge="1" parent="system" source="ucStart" style="dashed=1;endArrow=open;endSize=10;html=1;strokeColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="ucCheck" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" edge="1" parent="system" source="ucConnect" style="dashed=1;endArrow=open;endSize=10;html=1;strokeColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="ucCheck" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i3" edge="1" parent="system" source="ucConnect" style="dashed=1;endArrow=open;endSize=10;html=1;strokeColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" target="ucAccept" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x1" edge="1" parent="system" source="ucReject" style="dashed=1;endArrow=open;endSize=10;html=1;strokeColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" target="ucConnect" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i4" edge="1" parent="system" source="ucServerSend" style="dashed=1;endArrow=open;endSize=10;html=1;strokeColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="ucBroadcast" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i5" edge="1" parent="system" source="ucSend" style="dashed=1;endArrow=open;endSize=10;html=1;strokeColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="ucBroadcast" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="actServer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;fillColor=#FFFFFF;strokeColor=#1B1F24;labelPerimeter=1;" value="Server-Betreiber" vertex="1">
+          <mxGeometry height="80" width="40" x="90" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="actClient" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;fillColor=#FFFFFF;strokeColor=#1B1F24;labelPerimeter=1;" value="Chat-Teilnehmer" vertex="1">
+          <mxGeometry height="80" width="40" x="1210" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="aS0" edge="1" parent="1" source="actServer" style="endArrow=none;html=1;strokeColor=#5A626E;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="ucStart" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aS1" edge="1" parent="1" source="actServer" style="endArrow=none;html=1;strokeColor=#5A626E;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="ucStatus" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aS2" edge="1" parent="1" source="actServer" style="endArrow=none;html=1;strokeColor=#5A626E;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="ucServerSend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aC0" edge="1" parent="1" source="actClient" style="endArrow=none;html=1;strokeColor=#5A626E;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="ucConnect" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aC1" edge="1" parent="1" source="actClient" style="endArrow=none;html=1;strokeColor=#5A626E;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="ucReceive" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aC2" edge="1" parent="1" source="actClient" style="endArrow=none;html=1;strokeColor=#5A626E;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="ucSend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
