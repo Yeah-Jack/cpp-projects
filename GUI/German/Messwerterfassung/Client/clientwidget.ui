@@ -58,7 +58,7 @@
     </rect>
    </property>
    <property name="text">
-    <string>Server-Adresse:</string>
+    <string>Server Adresse:</string>
    </property>
   </widget>
   <widget class="QLineEdit" name="edtAdresse">
