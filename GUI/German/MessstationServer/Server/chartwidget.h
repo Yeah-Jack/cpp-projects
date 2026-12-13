@@ -12,9 +12,7 @@ public:
   ChartWidget(QWidget *parent = nullptr);
 
   void setValues(const QList<int> &values, int minValue, int maxValue);
-
-protected:
-  void paintEvent(QPaintEvent *event) override;
+  void paintEvent(QPaintEvent *event);
 
 private:
   QList<int> myValues;
