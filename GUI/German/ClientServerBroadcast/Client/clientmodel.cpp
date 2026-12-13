@@ -69,7 +69,7 @@ QByteArray ClientModel::encodeLine(const QString &message) const {
 /**
  * @brief Wandelt die Nachricht wieder in Text um
  * @param line Die Nachricht
- * @return Der Text/
+ * @return Der Text
  */
 QString ClientModel::decodeLine(const QByteArray &line) const {
   return QString::fromUtf8(line).trimmed();

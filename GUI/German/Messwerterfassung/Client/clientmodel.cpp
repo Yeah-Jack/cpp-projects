@@ -93,7 +93,7 @@ void ClientModel::onReadyRead() {
 
 /**
  * @brief Wird aufgerufen, wenn bei der Verbindung ein Fehler auftritt
- * @param error Art des Fehlers (wird von Qt mitgeliefert)
+ * @param error Art des Fehlers
  */
 void ClientModel::onErrorOccurred(QAbstractSocket::SocketError error) {
   if (error == QAbstractSocket::RemoteHostClosedError) {

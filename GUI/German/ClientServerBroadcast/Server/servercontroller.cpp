@@ -35,7 +35,7 @@ void ServerController::onStartRequested(const QString &portText,
 
   if (port < 1 || port > 65535) {
     myView->showError(
-        "Ungültiger Port. Bitte eine Zahl von 1 bis 65535 eingeben.");
+        "Ungültiger Port. Bitte gib eine Zahl von 1 bis 65535 ein.");
     return;
   }
 
@@ -67,13 +67,13 @@ void ServerController::onSendRequested(const QString &text) {
   QString message = text.trimmed();
 
   if (!myModel->isRunning()) {
-    myView->showError("Der Server läuft noch nicht. Bitte zuerst auf Server "
-                      "starten klicken.");
+    myView->showError(
+        "Der Server läuft noch nicht. Bitte klicke auf Server starten.");
     return;
   }
 
   if (message.isEmpty()) {
-    myView->showError("Bitte zuerst einen Text eingeben.");
+    myView->showError("Bitte gib einen Text ein.");
     return;
   }
 

@@ -32,7 +32,7 @@ void ClientController::onConnectRequested(const QString &host,
   QString serverAddress = host.trimmed();
 
   if (serverAddress.isEmpty()) {
-    myView->showError("Bitte die Adresse des Servers eingeben.");
+    myView->showError("Bitte gib die Adresse des Servers ein.");
     return;
   }
 
@@ -40,7 +40,7 @@ void ClientController::onConnectRequested(const QString &host,
 
   if (port < 1 || port > 65535) {
     myView->showError(
-        "Ungültiger Port. Bitte eine Zahl von 1 bis 65535 eingeben.");
+        "Ungültiger Port. Bitte gib eine Zahl von 1 bis 65535 ein.");
     return;
   }
 

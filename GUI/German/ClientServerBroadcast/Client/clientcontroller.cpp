@@ -34,7 +34,7 @@ void ClientController::onConnectRequested(const QString &host,
   QString serverAddress = host.trimmed();
 
   if (serverAddress.isEmpty()) {
-    myView->showError("Bitte die Adresse des Servers eingeben");
+    myView->showError("Bitte gib die Adresse des Servers ein.");
     return;
   }
 
@@ -42,7 +42,7 @@ void ClientController::onConnectRequested(const QString &host,
 
   if (port < 1 || port > 65535) {
     myView->showError(
-        "Ungültiger Port. Bitte eine Zahl von 1 bis 65535 eingeben.");
+        "Ungültiger Port. Bitte gib eine Zahl von 1 bis 65535 ein.");
     return;
   }
 
@@ -59,13 +59,13 @@ void ClientController::onSendRequested(const QString &text) {
   QString message = text.trimmed();
 
   if (!myModel->isConnected()) {
-    myView->showError(
-        "Keine Verbindung zum Server. Bitte auf Verbinden klicken.");
+    myView
+        ->showError("Keine Verbindung zum Server. Bitte klicke auf Verbinden.");
     return;
   }
 
   if (message.isEmpty()) {
-    myView->showError("Bitte einen Text eingeben.");
+    myView->showError("Bitte gib einen Text ein.");
     return;
   }
 

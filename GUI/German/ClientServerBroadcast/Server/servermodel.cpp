@@ -17,7 +17,7 @@ ServerModel::ServerModel(QObject *parent) : QObject(parent) {
  * @brief Startet den Server
  * @param port Port, auf dem der Server auf Clients wartet
  * @param maxClients Maximale Anzahl gleichzeitig verbundener Clients
- * @return true, wenn der Server läuft, sonst false
+ * @return true, wenn der Server läuft
  */
 bool ServerModel::start(int port, int maxClients) {
   myMaxClients = maxClients;
@@ -128,7 +128,7 @@ void ServerModel::acceptClient(QTcpSocket *socket) {
 }
 
 /**
- * @brief Lehnt einen Client ab, weil schon die maximale Anzahl an Clients
+ * @brief Lehnt einen Client ab, wenn schon die maximale Anzahl an Clients
  * verbunden ist
  * @param socket Die Verbindung zum abgelehnten Client
  */
@@ -147,7 +147,7 @@ void ServerModel::rejectClient(QTcpSocket *socket) {
 /**
  * @brief Schickt eine Nachricht an alle verbundenen Clients
  * @param message Die fertige Nachricht mit Absender
- * @param exceptClient Dieser Client bekommt die Nachricht nicht (der Absender)
+ * @param exceptClient Der Absender bekommt die Nachricht nicht
  */
 void ServerModel::sendToAll(const QString &message, QTcpSocket *exceptClient) {
   QByteArray data = encodeLine(message);
@@ -175,7 +175,7 @@ QByteArray ServerModel::encodeLine(const QString &message) const {
 /**
  * @brief Wandelt die Nachricht wieder in Text um
  * @param line Die Nachricht
- * @return Der Text/
+ * @return Der Text
  */
 QString ServerModel::decodeLine(const QByteArray &line) const {
   return QString::fromUtf8(line).trimmed();

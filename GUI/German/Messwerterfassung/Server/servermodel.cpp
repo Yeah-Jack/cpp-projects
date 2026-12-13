@@ -14,7 +14,7 @@ ServerModel::ServerModel(QObject *parent) : QObject(parent) {
 /**
  * @brief Startet den Server
  * @param port Port, auf dem der Server auf Clients wartet
- * @return true, wenn der Server läuft, sonst false
+ * @return true, wenn der Server läuft
  */
 bool ServerModel::start(int port) {
   return myServer->listen(QHostAddress::Any, port);
