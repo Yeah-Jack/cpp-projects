@@ -1,14 +1,6 @@
 #include "chartwidget.h"
 
 /**
- * @class ChartWidget
- * @brief Teil der View: zeichnet die Messwerte als Linie
- *
- * Ein eigenes Widget, das in clientview.ui als Platzhalter eingetragen ist.
- * Der kleinste Wert liegt unten am Rahmen, der größte oben
- */
-
-/**
  * @brief Erstellt das Diagramm
  * @param parent Das Eltern-Widget
  */
@@ -18,7 +10,7 @@ ChartWidget::ChartWidget(QWidget *parent) : QWidget(parent) {
 }
 
 /**
- * @brief Übernimmt die neuen Messwerte und zeichnet das Diagramm neu
+ * @brief Übernimmt die Messwerte und zeichnet das Diagramm
  * @param values Die anzuzeigenden Messwerte
  * @param minValue Der kleinste Messwert
  * @param maxValue Der größte Messwert
@@ -29,14 +21,12 @@ void ChartWidget::setValues(const QList<int> &values, int minValue,
   myMinValue = minValue;
   myMaxValue = maxValue;
 
-  // update() zeichnet nicht sofort, sondern bittet Qt, bald paintEvent()
-  // aufzurufen
   update();
 }
 
 /**
  * @brief Zeichnet Rahmen, Beschriftung und Linie
- * @param event Das Event (wird hier nicht gebraucht)
+ * @param event Das Event
  */
 void ChartWidget::paintEvent(QPaintEvent *event) {
   QPainter painter(this);
@@ -60,16 +50,15 @@ void ChartWidget::paintEvent(QPaintEvent *event) {
     return;
   }
 
-  // Sind alle Werte gleich, wäre der Bereich 0. Durch 0 teilen geht nicht
   int valueRange = myMaxValue - myMinValue;
   if (valueRange == 0) {
     valueRange = 1;
   }
   int gaps = count - 1;
 
-  painter.drawText(0, top - 10, left - 5, 20, Qt::AlignRight,
+  painter.drawText(0, top - 10, left - 5, 20, Qt::AlignCenter,
                    QString::number(myMaxValue));
-  painter.drawText(0, bottom - 10, left - 5, 20, Qt::AlignRight,
+  painter.drawText(0, bottom - 10, left - 5, 20, Qt::AlignCenter,
                    QString::number(myMinValue));
 
   painter.setRenderHint(QPainter::Antialiasing);

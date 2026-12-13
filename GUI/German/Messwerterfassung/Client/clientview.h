@@ -9,8 +9,7 @@ class ClientView;
 }
 QT_END_NAMESPACE
 
-class ClientView : public QWidget
-{
+class ClientView : public QWidget {
   Q_OBJECT
 
 public:

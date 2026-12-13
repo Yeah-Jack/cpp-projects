@@ -5,8 +5,7 @@
 #include <QPainter>
 #include <QWidget>
 
-class ChartWidget : public QWidget
-{
+class ChartWidget : public QWidget {
   Q_OBJECT
 
 public:

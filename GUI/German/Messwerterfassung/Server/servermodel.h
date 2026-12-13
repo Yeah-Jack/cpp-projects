@@ -1,11 +1,11 @@
 #ifndef SERVERMODEL_H
 #define SERVERMODEL_H
 
+#include <QRandomGenerator>
 #include <QTcpServer>
 #include <QTcpSocket>
 
-class ServerModel : public QObject
-{
+class ServerModel : public QObject {
   Q_OBJECT
 
 public:

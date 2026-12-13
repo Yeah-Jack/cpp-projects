@@ -4,8 +4,7 @@
 #include "clientmodel.h"
 #include "clientview.h"
 
-class ClientController : public QObject
-{
+class ClientController : public QObject {
   Q_OBJECT
 
 public:

@@ -3,8 +3,7 @@
 
 #include <QTcpSocket>
 
-class ClientModel : public QObject
-{
+class ClientModel : public QObject {
   Q_OBJECT
 
 public:

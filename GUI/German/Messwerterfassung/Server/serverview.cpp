@@ -2,16 +2,7 @@
 #include "ui_serverview.h"
 
 /**
- * @class ServerView
- * @brief View des Servers: das Fenster aus serverview.ui
- *
- * Klicks auf die Buttons werden nur als Signal an den Controller
- * weitergegeben. Der Controller ruft showMessage() und showError() auf,
- * wenn etwas angezeigt werden soll
- */
-
-/**
- * @brief Baut das Fenster auf und verbindet die Buttons
+ * @brief Erstellt die View und verbindet die Buttons
  * @param parent Das Eltern-Widget
  */
 ServerView::ServerView(QWidget *parent)
@@ -27,7 +18,7 @@ ServerView::ServerView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche
+ * @brief Löscht die View
  */
 ServerView::~ServerView() { delete ui; }
 

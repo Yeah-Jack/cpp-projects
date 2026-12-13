@@ -2,14 +2,6 @@
 #include "ui_clientview.h"
 
 /**
- * @class ClientView
- * @brief View des Clients: das Fenster aus clientview.ui
- *
- * Zeigt Meldungen und das Diagramm an. Der Klick auf "Verbinden" wird nur
- * als Signal an den Controller weitergegeben
- */
-
-/**
  * @brief Erstellt die Oberfläche und verbindet den Button
  * @param parent Das Eltern-Widget
  */
@@ -45,8 +37,8 @@ void ClientView::showError(const QString &message) {
 /**
  * @brief Gibt eine Messreihe an das Diagramm weiter
  * @param values Die anzuzeigenden Messwerte
- * @param minValue Der kleinste Messwert (kommt unten an den Rahmen)
- * @param maxValue Der größte Messwert (kommt oben an den Rahmen)
+ * @param minValue Der kleinste Messwert
+ * @param maxValue Der größte Messwert
  */
 void ClientView::showValues(const QList<int> &values, int minValue,
                             int maxValue) {

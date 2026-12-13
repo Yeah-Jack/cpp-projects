@@ -9,8 +9,7 @@ class ServerView;
 }
 QT_END_NAMESPACE
 
-class ServerView : public QWidget
-{
+class ServerView : public QWidget {
   Q_OBJECT
 
 public:

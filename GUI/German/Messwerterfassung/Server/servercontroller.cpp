@@ -1,14 +1,6 @@
 #include "servercontroller.h"
 
 /**
- * @class ServerController
- * @brief Controller des Servers: verbindet Model und View
- *
- * Nimmt die Klicks aus der View entgegen, prüft die Eingaben, ruft das Model
- * auf und schreibt das Ergebnis in die View
- */
-
-/**
  * @brief Erstellt den Controller
  * @param model Das Model des Servers
  * @param view Die View des Servers
@@ -35,13 +27,11 @@ ServerController::ServerController(ServerModel *model, ServerView *view) {
  * @param portText Eingabe "Port"
  */
 void ServerController::onStartRequested(const QString &portText) {
-  // toInt() liefert 0, wenn der Text keine Zahl ist. Das fängt die
-  // Prüfung auf 1 bis 65535 gleich mit ab
   int port = portText.trimmed().toInt();
 
   if (port < 1 || port > 65535) {
     myView->showError(
-        "Ungültiger Port. Bitte eine Zahl von 1 bis 65535 eingeben.");
+        "Ungültiger Port. Bitte gib eine Zahl von 1 bis 65535 ein.");
     return;
   }
 
@@ -51,7 +41,7 @@ void ServerController::onStartRequested(const QString &portText) {
   }
 
   if (!myModel->start(port)) {
-    myView->showError("Der Server konnte nicht gestartet werden:\n" +
+    myView->showError("Der Server konnte nicht gestartet werden: " +
                       myModel->errorString());
     return;
   }
@@ -61,7 +51,7 @@ void ServerController::onStartRequested(const QString &portText) {
 }
 
 /**
- * @brief Holt die 100 festen Werte aus dem Model und verschickt sie
+ * @brief Holt die festen Werte aus dem Model und verschickt sie
  */
 void ServerController::onFixedValuesRequested() {
   sendValues(myModel->fixedValues());

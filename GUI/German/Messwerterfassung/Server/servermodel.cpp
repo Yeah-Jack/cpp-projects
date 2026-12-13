@@ -1,13 +1,4 @@
 #include "servermodel.h"
-#include <QRandomGenerator>
-
-/**
- * @class ServerModel
- * @brief Model des Servers: Daten und Netzwerk
- *
- * Liefert die Messwerte, wartet auf Clients, merkt sich alle verbundenen
- * Clients und schickt die Messwerte an alle
- */
 
 /**
  * @brief Erstellt das Model
@@ -26,7 +17,6 @@ ServerModel::ServerModel(QObject *parent) : QObject(parent) {
  * @return true, wenn der Server läuft, sonst false
  */
 bool ServerModel::start(int port) {
-  // QHostAddress::Any: Clients vom eigenen PC und aus dem Netzwerk annehmen
   return myServer->listen(QHostAddress::Any, port);
 }
 
@@ -49,8 +39,8 @@ QString ServerModel::errorString() const { return myServer->errorString(); }
 int ServerModel::clientCount() const { return myClients.size(); }
 
 /**
- * @brief Liefert die 100 fest eingetragenen Messwerte
- * @return Liste mit genau 100 Werten
+ * @brief Liefert die fest eingetragenen Messwerte
+ * @return Die Liste mit 100 Werten
  */
 QList<int> ServerModel::fixedValues() const {
   QList<int> values = {
@@ -65,25 +55,21 @@ QList<int> ServerModel::fixedValues() const {
 
 /**
  * @brief Erzeugt eine Messreihe mit Zufallswerten
- * @return Liste mit 40 bis 100 Zufallswerten zwischen 10 und 24
+ * @return Liste mit Zufallswerten
  */
 QList<int> ServerModel::randomValues() const {
   QList<int> values;
 
-  // bounded(a, b) liefert Zahlen von a bis b - 1. Die obere Grenze zählt
-  // nicht mit, deshalb steht hier 101, damit auch 100 Werte möglich sind
   int count = QRandomGenerator::global()->bounded(40, 101);
 
   for (int i = 0; i < count; i++) {
-    values.append(QRandomGenerator::global()->bounded(10, 25));
+    values.append(QRandomGenerator::global()->bounded(8, 33));
   }
   return values;
 }
 
 /**
  * @brief Schickt eine Messreihe an alle verbundenen Clients
- *
- * Aus den Werten 18, 19, 21 wird die Zeile MESSWERTE;18;19;21
  * @param values Die Messwerte, die verschickt werden
  */
 void ServerModel::sendValues(const QList<int> &values) {
@@ -92,7 +78,6 @@ void ServerModel::sendValues(const QList<int> &values) {
     message += ";" + QString::number(value);
   }
 
-  // Das Zeilenende zeigt dem Client, dass die Nachricht vollständig ist
   message += "\n";
   QByteArray data = message.toUtf8();
 
@@ -102,7 +87,7 @@ void ServerModel::sendValues(const QList<int> &values) {
 }
 
 /**
- * @brief Wird aufgerufen, wenn sich ein oder mehrere Clients verbinden wollen
+ * @brief Wird aufgerufen, wenn sich ein Client verbinden will
  */
 void ServerModel::onNewConnection() {
   while (myServer->hasPendingConnections()) {
@@ -120,8 +105,6 @@ void ServerModel::onNewConnection() {
  * @brief Wird aufgerufen, wenn ein Client die Verbindung trennt
  */
 void ServerModel::onClientDisconnected() {
-  // sender() liefert das Objekt, das das Signal ausgelöst hat. qobject_cast
-  // macht daraus einen QTcpSocket (oder nullptr, wenn das nicht passt)
   QTcpSocket *socket = qobject_cast<QTcpSocket *>(sender());
   if (socket == nullptr) {
     return;
@@ -130,6 +113,5 @@ void ServerModel::onClientDisconnected() {
   myClients.removeOne(socket);
   emit clientDisconnected();
 
-  // deleteLater(): Qt löscht den Socket erst, wenn das Signal fertig ist
   socket->deleteLater();
 }

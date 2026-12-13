@@ -4,8 +4,7 @@
 #include "servermodel.h"
 #include "serverview.h"
 
-class ServerController : public QObject
-{
+class ServerController : public QObject {
   Q_OBJECT
 
 public:

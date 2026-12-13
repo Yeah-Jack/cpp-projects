@@ -1,14 +1,6 @@
 #include "clientcontroller.h"
 
 /**
- * @class ClientController
- * @brief Controller des Clients: verbindet Model und View
- *
- * Nimmt den Klick auf "Verbinden" entgegen, prüft die Eingaben und gibt
- * alles, was das Model meldet, an die View weiter
- */
-
-/**
  * @brief Erstellt den Controller
  * @param model Das Model des Clients
  * @param view Die View des Clients
@@ -32,8 +24,8 @@ ClientController::ClientController(ClientModel *model, ClientView *view) {
 
 /**
  * @brief Prüft die Eingaben und startet die Verbindung zum Server
- * @param host Eingabe "Server Adresse"
- * @param portText Eingabe "Port"
+ * @param host Eingabe Server Adresse
+ * @param portText Eingabe Port
  */
 void ClientController::onConnectRequested(const QString &host,
                                           const QString &portText) {
@@ -58,7 +50,7 @@ void ClientController::onConnectRequested(const QString &host,
 }
 
 /**
- * @brief Meldet in der View, dass die Verbindung zum Server hergestellt ist
+ * @brief Meldet, dass die Verbindung zum Server hergestellt ist
  */
 void ClientController::onConnected() {
   myView->showMessage(
@@ -66,17 +58,14 @@ void ClientController::onConnected() {
 }
 
 /**
- * @brief Meldet in der View, dass die Verbindung getrennt wurde
+ * @brief Meldet, dass die Verbindung getrennt wurde
  */
 void ClientController::onDisconnected() {
   myView->showMessage("[Info] Verbindung zum Server getrennt.");
 }
 
 /**
- * @brief Zeigt eine neu empfangene Messreihe an
- *
- * Das Model hat die Werte schon gespeichert und kennt den kleinsten und
- * größten Wert. Die View bekommt alles, was sie zum Zeichnen braucht
+ * @brief Zeigt eine neu Messreihe an
  */
 void ClientController::onValuesReceived() {
   QList<int> values = myModel->values();
