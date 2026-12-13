@@ -1,18 +1,33 @@
 #ifndef CLIENTMODEL_H
 #define CLIENTMODEL_H
 
-#include <QList>
+#include <QTcpSocket>
 
-class ClientModel {
+class ClientModel : public QObject
+{
+  Q_OBJECT
+
 public:
-  void setzeMesswerte(const QList<int> &neueWerte);
-  QList<int> messwerte();
-  int anzahl();
-  int kleinsterWert();
-  int groessterWert();
+  ClientModel(QObject *parent = nullptr);
+
+  void connectToServer(const QString &host, int port);
+  QList<int> values() const;
+  int minValue() const;
+  int maxValue() const;
+
+signals:
+  void connectedToServer();
+  void disconnectedFromServer();
+  void valuesReceived();
+  void errorOccurred(const QString &errorText);
+
+private slots:
+  void onReadyRead();
+  void onErrorOccurred(QAbstractSocket::SocketError error);
 
 private:
-  QList<int> werte;
+  QTcpSocket *mySocket;
+  QList<int> myValues;
 };
 
 #endif // CLIENTMODEL_H

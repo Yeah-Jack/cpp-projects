@@ -1,15 +1,14 @@
 #include <QApplication>
-#include "messwertmodel.h"
-#include "netzwerkserver.h"
 #include "servercontroller.h"
-#include "serverwidget.h"
+#include "servermodel.h"
+#include "serverview.h"
 
-int main(int argc, char *argv[]) {
-    QApplication app(argc, argv);
-    ServerWidget view;
-    MesswertModel model;
-    NetzwerkServer netzwerk;
-    ServerController controller(&model, &view, &netzwerk);
-    view.show();
-    return app.exec();
+int main(int argc, char *argv[])
+{
+  QApplication app(argc, argv);
+  ServerModel model;
+  ServerView view;
+  ServerController controller(&model, &view);
+  view.show();
+  return app.exec();
 }

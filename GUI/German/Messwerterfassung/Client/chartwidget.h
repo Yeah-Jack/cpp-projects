@@ -5,19 +5,20 @@
 #include <QPainter>
 #include <QWidget>
 
-class ChartWidget : public QWidget {
+class ChartWidget : public QWidget
+{
   Q_OBJECT
 
 public:
   ChartWidget(QWidget *parent = nullptr);
 
-  void setzeMesswerte(const QList<int> &werte, int kleinster, int groesster);
+  void setValues(const QList<int> &values, int minValue, int maxValue);
   void paintEvent(QPaintEvent *event);
 
 private:
-  QList<int> messwerte;
-  int minWert;
-  int maxWert;
+  QList<int> myValues;
+  int myMinValue;
+  int myMaxValue;
 };
 
 #endif // CHARTWIDGET_H

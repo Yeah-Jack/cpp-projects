@@ -1,106 +1,124 @@
 #include "servercontroller.h"
 
 /**
- * @brief Merkt sich die drei Teile und verbindet ihre Signale mit den Slots
- * @param model Liefert die Messwerte
- * @param view Das Fenster des Servers
- * @param netzwerk Der Netzwerk-Teil (TCP-Server)
+ * @class ServerController
+ * @brief Controller des Servers: verbindet Model und View
+ *
+ * Nimmt die Klicks aus der View entgegen, prüft die Eingaben, ruft das Model
+ * auf und schreibt das Ergebnis in die View
  */
-ServerController::ServerController(MesswertModel *model, ServerWidget *view,
-                                   NetzwerkServer *netzwerk)
-    : model(model), view(view), netzwerk(netzwerk) {
-  // Die Zeile mit dem Doppelpunkt heißt Initialisierungsliste
-  // model(model) bedeutet: Das Attribut "model" der Klasse bekommt den Wert
-  // des Parameters "model". Genauso für view und netzwerk
 
-  // connect(Sender, Signal, Empfänger, Slot):
-  // Wenn der Sender das Signal auslöst, ruft Qt beim Empfänger den Slot auf
-  connect(view, &ServerWidget::startenGeklickt, this,
-          &ServerController::serverStarten);
-  connect(view, &ServerWidget::festeWerteGeklickt, this,
-          &ServerController::festeWerteSenden);
-  connect(view, &ServerWidget::zufallsWerteGeklickt, this,
-          &ServerController::zufallsWerteSenden);
-  connect(netzwerk, &NetzwerkServer::clientVerbunden, this,
-          &ServerController::clientVerbunden);
-  connect(netzwerk, &NetzwerkServer::clientGetrennt, this,
-          &ServerController::clientGetrennt);
+/**
+ * @brief Erstellt den Controller
+ * @param model Das Model des Servers
+ * @param view Die View des Servers
+ */
+ServerController::ServerController(ServerModel *model, ServerView *view) {
+  myModel = model;
+  myView = view;
 
-  view->zeigeAnzahlClients(0);
-  view->zeigeMeldung("Bitte Port eingeben und \"Server starten\" klicken.");
+  connect(myView, &ServerView::startRequested, this,
+          &ServerController::onStartRequested);
+  connect(myView, &ServerView::fixedValuesRequested, this,
+          &ServerController::onFixedValuesRequested);
+  connect(myView, &ServerView::randomValuesRequested, this,
+          &ServerController::onRandomValuesRequested);
+
+  connect(myModel, &ServerModel::clientConnected, this,
+          &ServerController::onClientConnected);
+  connect(myModel, &ServerModel::clientDisconnected, this,
+          &ServerController::onClientDisconnected);
 }
 
 /**
  * @brief Prüft den eingegebenen Port und startet den Server
- *
- * Fängt Eingabefehler ab: Text statt Zahl, ein leeres Feld oder eine Zahl
- * außerhalb von 1 bis 65535 führen zu einer Fehlermeldung
- * @param portText Der Text aus dem Port-Eingabefeld
+ * @param portText Eingabe "Port"
  */
-void ServerController::serverStarten(const QString &portText) {
-  // toInt() wandelt den Text in eine Zahl um. In "ok" steht danach,
-  // ob das geklappt hat (bei "abc" ist ok false)
-  bool ok = false;
-  int port = portText.toInt(&ok);
+void ServerController::onStartRequested(const QString &portText) {
+  // toInt() liefert 0, wenn der Text keine Zahl ist. Das fängt die
+  // Prüfung auf 1 bis 65535 gleich mit ab
+  int port = portText.trimmed().toInt();
 
-  if (!ok || port < 1 || port > 65535) {
-    view->zeigeFehler(
-        "Bitte als Port eine ganze Zahl von 1 bis 65535 eingeben.");
+  if (port < 1 || port > 65535) {
+    myView->showError(
+        "Ungültiger Port. Bitte eine Zahl von 1 bis 65535 eingeben.");
     return;
   }
 
-  if (!netzwerk->starten(port)) {
-    view->zeigeFehler("Der Server konnte nicht gestartet werden.\n" +
-                      netzwerk->fehlerText());
+  if (myModel->isRunning()) {
+    myView->showError("Der Server läuft bereits.");
     return;
   }
 
-  view->zeigeServerGestartet();
-  view->zeigeMeldung("Server läuft auf Port " + QString::number(port) +
-                     ". Warte auf Clients ...");
+  if (!myModel->start(port)) {
+    myView->showError("Der Server konnte nicht gestartet werden:\n" +
+                      myModel->errorString());
+    return;
+  }
+
+  myView->showMessage("[Info] Server läuft auf Port " + QString::number(port) +
+                      ". Warte auf Clients ...");
 }
 
 /**
  * @brief Holt die 100 festen Werte aus dem Model und verschickt sie
  */
-void ServerController::festeWerteSenden() { senden(model->festeWerte()); }
-
-/**
- * @brief Lässt das Model eine Zufallsreihe erzeugen und verschickt sie
- */
-void ServerController::zufallsWerteSenden() { senden(model->zufallsWerte()); }
-
-/**
- * @brief Zeigt an, dass sich ein neuer Client verbunden hat
- */
-void ServerController::clientVerbunden() {
-  view->zeigeAnzahlClients(netzwerk->anzahlClients());
-  view->zeigeMeldung("Ein Client hat sich verbunden.");
+void ServerController::onFixedValuesRequested() {
+  sendValues(myModel->fixedValues());
 }
 
 /**
- * @brief Zeigt an, dass ein Client die Verbindung beendet hat
+ * @brief Lässt das Model Zufallswerte erzeugen und verschickt sie
  */
-void ServerController::clientGetrennt() {
-  view->zeigeAnzahlClients(netzwerk->anzahlClients());
-  view->zeigeMeldung("Ein Client hat die Verbindung beendet.");
+void ServerController::onRandomValuesRequested() {
+  sendValues(myModel->randomValues());
 }
 
 /**
- * @brief Schickt eine Messreihe an alle Clients und meldet das Ergebnis
- *
- * Ist kein Client verbunden, wird nichts geschickt, sondern nur ein
- * Hinweis angezeigt
- * @param werte Die Messreihe, die verschickt werden soll
+ * @brief Meldet, dass sich ein neuer Client verbunden hat
  */
-void ServerController::senden(const QList<int> &werte) {
-  if (netzwerk->anzahlClients() == 0) {
-    view->zeigeMeldung("Kein Client verbunden, es wurde nichts gesendet.");
+void ServerController::onClientConnected() {
+  myView->showMessage("[Info] Ein Client hat sich verbunden. " +
+                      clientCountText());
+}
+
+/**
+ * @brief Meldet, dass ein Client die Verbindung getrennt hat
+ */
+void ServerController::onClientDisconnected() {
+  myView->showMessage("[Info] Ein Client hat die Verbindung getrennt. " +
+                      clientCountText());
+}
+
+/**
+ * @brief Prüft, ob gesendet werden kann, und schickt die Messwerte an alle
+ * Clients
+ * @param values Die Messwerte, die verschickt werden
+ */
+void ServerController::sendValues(const QList<int> &values) {
+  if (!myModel->isRunning()) {
+    myView->showError("Der Server läuft noch nicht. Bitte zuerst auf Server "
+                      "starten klicken.");
     return;
   }
 
-  netzwerk->sendeAnAlle(werte);
-  view->zeigeMeldung(QString::number(werte.size()) + " Werte an " +
-                     QString::number(netzwerk->anzahlClients()) +
-                     " Client(s) gesendet.");
+  if (myModel->clientCount() == 0) {
+    myView->showError(
+        "Es ist noch kein Client verbunden. Es wurde nichts gesendet.");
+    return;
+  }
+
+  myModel->sendValues(values);
+  myView->showMessage("[Info] " + QString::number(values.size()) +
+                      " Werte an " + QString::number(myModel->clientCount()) +
+                      " Client(s) gesendet.");
+}
+
+/**
+ * @brief Erzeugt einen Text, wie viele Clients verbunden sind
+ * @return Text mit der aktuellen Anzahl an Clients
+ */
+QString ServerController::clientCountText() const {
+  return "(Verbundene Clients: " + QString::number(myModel->clientCount()) +
+         ")";
 }

@@ -1,78 +1,95 @@
 #include "clientcontroller.h"
 
 /**
- * @brief Verbindet Model, View und Netzwerk
+ * @class ClientController
+ * @brief Controller des Clients: verbindet Model und View
+ *
+ * Nimmt den Klick auf "Verbinden" entgegen, prüft die Eingaben und gibt
+ * alles, was das Model meldet, an die View weiter
+ */
+
+/**
+ * @brief Erstellt den Controller
  * @param model Das Model des Clients
  * @param view Die View des Clients
- * @param netzwerk Der Netzwerk Teil des Clients
  */
-ClientController::ClientController(ClientModel *model, ClientWidget *view,
-                                   NetzwerkClient *netzwerk)
-    : model(model), view(view), netzwerk(netzwerk) {  
-  connect(view, &ClientWidget::verbindenGeklickt, this,
-          &ClientController::verbinden);
-  connect(netzwerk, &NetzwerkClient::verbunden, this,
-          &ClientController::verbindungSteht);
-  connect(netzwerk, &NetzwerkClient::messwerteEmpfangen, this,
-          &ClientController::messwerteVerarbeiten);
-  connect(netzwerk, &NetzwerkClient::fehler, this,
-          &ClientController::fehlerAnzeigen);
+ClientController::ClientController(ClientModel *model, ClientView *view) {
+  myModel = model;
+  myView = view;
+
+  connect(myView, &ClientView::connectRequested, this,
+          &ClientController::onConnectRequested);
+
+  connect(myModel, &ClientModel::connectedToServer, this,
+          &ClientController::onConnected);
+  connect(myModel, &ClientModel::disconnectedFromServer, this,
+          &ClientController::onDisconnected);
+  connect(myModel, &ClientModel::valuesReceived, this,
+          &ClientController::onValuesReceived);
+  connect(myModel, &ClientModel::errorOccurred, this,
+          &ClientController::onError);
 }
 
 /**
- * @brief Prüft Adresse und Port und baut dann die Verbindung auf
- * @param adresse Der Text aus dem Feld Server Adresse
- * @param portText Der Text aus dem Feld Port
+ * @brief Prüft die Eingaben und startet die Verbindung zum Server
+ * @param host Eingabe "Server Adresse"
+ * @param portText Eingabe "Port"
  */
-void ClientController::verbinden(const QString &adresse,
-                                 const QString &portText) {
-  QString server = adresse.trimmed();
-  if (server.isEmpty()) {
-    view->zeigeFehler(
-        "Bitte eine Server Adresse eingeben, zum Beispiel localhost");
+void ClientController::onConnectRequested(const QString &host,
+                                          const QString &portText) {
+  QString serverAddress = host.trimmed();
+
+  if (serverAddress.isEmpty()) {
+    myView->showError("Bitte die Adresse des Servers eingeben.");
     return;
   }
 
-  int port = portText.toInt();
+  int port = portText.trimmed().toInt();
+
   if (port < 1 || port > 65535) {
-    view->zeigeFehler(
-        "Bitte als Port eine ganze Zahl von 1 bis 65535 eingeben.");
+    myView->showError(
+        "Ungültiger Port. Bitte eine Zahl von 1 bis 65535 eingeben.");
     return;
   }
 
-  view->zeigeStatus("Verbinde mit " + server + ":" + QString::number(port) +
-                    " ...");
-  netzwerk->verbinden(server, port);
+  myView->showMessage("[Info] Verbinden mit " + serverAddress + ", Port " +
+                      QString::number(port));
+  myModel->connectToServer(serverAddress, port);
 }
 
 /**
- * @brief Die Verbindung zum Server steht: im Status anzeigen
+ * @brief Meldet in der View, dass die Verbindung zum Server hergestellt ist
  */
-void ClientController::verbindungSteht() {
-  view->zeigeStatus("Verbunden. Warte auf Messwerte vom Server ...");
+void ClientController::onConnected() {
+  myView->showMessage(
+      "[Info] Verbindung zum Server hergestellt. Warte auf Messwerte ...");
 }
 
 /**
- * @brief Speichert eine empfangene Messreihe im Model und zeigt sie an
+ * @brief Meldet in der View, dass die Verbindung getrennt wurde
+ */
+void ClientController::onDisconnected() {
+  myView->showMessage("[Info] Verbindung zum Server getrennt.");
+}
+
+/**
+ * @brief Zeigt eine neu empfangene Messreihe an
  *
- * Ablauf: Netzwerk liefert die Werte -> Model speichert sie und sucht
- * kleinsten und größten Wert -> View zeichnet das Diagramm
- * @param werte Die empfangenen Messwerte
+ * Das Model hat die Werte schon gespeichert und kennt den kleinsten und
+ * größten Wert. Die View bekommt alles, was sie zum Zeichnen braucht
  */
-void ClientController::messwerteVerarbeiten(const QList<int> &werte) {
-  model->setzeMesswerte(werte);
+void ClientController::onValuesReceived() {
+  QList<int> values = myModel->values();
 
-  // Die View bekommt alles, was sie zum Zeichnen braucht, fertig vom Model
-  view->zeigeMesswerte(model->messwerte(), model->kleinsterWert(),
-                       model->groessterWert());
-  view->zeigeStatus(QString::number(model->anzahl()) + " Messwerte empfangen");
+  myView->showValues(values, myModel->minValue(), myModel->maxValue());
+  myView->showMessage("[Info] " + QString::number(values.size()) +
+                      " Messwerte empfangen.");
 }
 
 /**
  * @brief Zeigt einen Netzwerkfehler an
- * @param meldung Beschreibung des Fehlers
+ * @param errorText Beschreibung des Fehlers
  */
-void ClientController::fehlerAnzeigen(const QString &meldung) {
-  view->zeigeStatus("Nicht verbunden");
-  view->zeigeFehler(meldung);
+void ClientController::onError(const QString &errorText) {
+  myView->showError(errorText);
 }

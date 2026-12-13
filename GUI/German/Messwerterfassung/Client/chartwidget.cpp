@@ -1,77 +1,88 @@
 #include "chartwidget.h"
 
 /**
+ * @class ChartWidget
+ * @brief Teil der View: zeichnet die Messwerte als Linie
+ *
+ * Ein eigenes Widget, das in clientview.ui als Platzhalter eingetragen ist.
+ * Der kleinste Wert liegt unten am Rahmen, der größte oben
+ */
+
+/**
  * @brief Erstellt das Diagramm
- * @param parent Das Eltern Widget
+ * @param parent Das Eltern-Widget
  */
 ChartWidget::ChartWidget(QWidget *parent) : QWidget(parent) {
-  minWert = 0;
-  maxWert = 0;
+  myMinValue = 0;
+  myMaxValue = 0;
 }
 
 /**
  * @brief Übernimmt die neuen Messwerte und zeichnet das Diagramm neu
- * @param werte Die anzuzeigenden Messwerte
- * @param kleinster Der kleinste Messwert
- * @param groesster Der größte Messwert
+ * @param values Die anzuzeigenden Messwerte
+ * @param minValue Der kleinste Messwert
+ * @param maxValue Der größte Messwert
  */
-void ChartWidget::setzeMesswerte(const QList<int> &werte, int kleinster,
-                                 int groesster) {
-  messwerte = werte;
-  minWert = kleinster;
-  maxWert = groesster;
+void ChartWidget::setValues(const QList<int> &values, int minValue,
+                            int maxValue) {
+  myValues = values;
+  myMinValue = minValue;
+  myMaxValue = maxValue;
+
+  // update() zeichnet nicht sofort, sondern bittet Qt, bald paintEvent()
+  // aufzurufen
   update();
 }
 
 /**
- * @brief Zeichnet die Linie
- * @param event Da Event
+ * @brief Zeichnet Rahmen, Beschriftung und Linie
+ * @param event Das Event (wird hier nicht gebraucht)
  */
-void ChartWidget::paintEvent(
-    QPaintEvent *event) {
+void ChartWidget::paintEvent(QPaintEvent *event) {
   QPainter painter(this);
 
   painter.fillRect(0, 0, width(), height(), Qt::white);
 
-  int rand = 20;
-  int links = rand;
-  int oben = rand;
-  int breite = width() - 2 * rand;
-  int hoehe = height() - 2 * rand;
-  int unten = oben + hoehe;
+  int margin = 20;
+  int left = margin;
+  int top = margin;
+  int chartWidth = width() - 2 * margin;
+  int chartHeight = height() - 2 * margin;
+  int bottom = top + chartHeight;
 
   painter.setPen(Qt::black);
-  painter.drawRect(links, oben, breite, hoehe);
+  painter.drawRect(left, top, chartWidth, chartHeight);
 
-  int anzahl = messwerte.size();
-  if (anzahl < 2) {
-    painter.drawText(links, oben, breite, hoehe, Qt::AlignCenter,
+  int count = myValues.size();
+  if (count < 2) {
+    painter.drawText(left, top, chartWidth, chartHeight, Qt::AlignCenter,
                      "Noch keine Messwerte empfangen");
     return;
   }
 
-  int wertBereich = maxWert - minWert;
-  if (wertBereich == 0) {
-    wertBereich = 1;
+  // Sind alle Werte gleich, wäre der Bereich 0. Durch 0 teilen geht nicht
+  int valueRange = myMaxValue - myMinValue;
+  if (valueRange == 0) {
+    valueRange = 1;
   }
-  int abstaende = anzahl - 1;
+  int gaps = count - 1;
 
-  painter.drawText(0, oben - 10, links - 5, 20, Qt::AlignRight,
-                   QString::number(maxWert));
-  painter.drawText(0, unten - 10, links - 5, 20, Qt::AlignRight,
-                   QString::number(minWert));
+  painter.drawText(0, top - 10, left - 5, 20, Qt::AlignRight,
+                   QString::number(myMaxValue));
+  painter.drawText(0, bottom - 10, left - 5, 20, Qt::AlignRight,
+                   QString::number(myMinValue));
 
   painter.setRenderHint(QPainter::Antialiasing);
   painter.setPen(QPen(Qt::blue, 2));
 
-  for (int i = 1; i < anzahl; i++) {
+  for (int i = 1; i < count; i++) {
     // Startpunkt
-    int x1 = links + (i - 1) * breite / abstaende;
-    int y1 = unten - (messwerte[i - 1] - minWert) * hoehe / wertBereich;
+    int x1 = left + (i - 1) * chartWidth / gaps;
+    int y1 = bottom - (myValues[i - 1] - myMinValue) * chartHeight / valueRange;
 
     // Endpunkt
-    int x2 = links + i * breite / abstaende;
-    int y2 = unten - (messwerte[i] - minWert) * hoehe / wertBereich;
+    int x2 = left + i * chartWidth / gaps;
+    int y2 = bottom - (myValues[i] - myMinValue) * chartHeight / valueRange;
 
     painter.drawLine(x1, y1, x2, y2);
   }

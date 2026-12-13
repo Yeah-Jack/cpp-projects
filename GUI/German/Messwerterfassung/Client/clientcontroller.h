@@ -2,26 +2,25 @@
 #define CLIENTCONTROLLER_H
 
 #include "clientmodel.h"
-#include "clientwidget.h"
-#include "netzwerkclient.h"
+#include "clientview.h"
 
-class ClientController : public QObject {
+class ClientController : public QObject
+{
   Q_OBJECT
 
 public:
-  ClientController(ClientModel *model, ClientWidget *view,
-                   NetzwerkClient *netzwerk);
+  ClientController(ClientModel *model, ClientView *view);
 
 private slots:
-  void verbinden(const QString &adresse, const QString &portText);
-  void verbindungSteht();
-  void messwerteVerarbeiten(const QList<int> &werte);
-  void fehlerAnzeigen(const QString &meldung);
+  void onConnectRequested(const QString &host, const QString &portText);
+  void onConnected();
+  void onDisconnected();
+  void onValuesReceived();
+  void onError(const QString &errorText);
 
 private:
-  ClientModel *model;
-  ClientWidget *view;
-  NetzwerkClient *netzwerk;
+  ClientModel *myModel;
+  ClientView *myView;
 };
 
 #endif // CLIENTCONTROLLER_H

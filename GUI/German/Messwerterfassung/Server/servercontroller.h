@@ -1,30 +1,29 @@
 #ifndef SERVERCONTROLLER_H
 #define SERVERCONTROLLER_H
 
-#include "messwertmodel.h"
-#include "netzwerkserver.h"
-#include "serverwidget.h"
+#include "servermodel.h"
+#include "serverview.h"
 
-class ServerController : public QObject {
+class ServerController : public QObject
+{
   Q_OBJECT
 
 public:
-  ServerController(MesswertModel *model, ServerWidget *view,
-                   NetzwerkServer *netzwerk);
+  ServerController(ServerModel *model, ServerView *view);
 
 private slots:
-  void serverStarten(const QString &portText);
-  void festeWerteSenden();
-  void zufallsWerteSenden();
-  void clientVerbunden();
-  void clientGetrennt();
+  void onStartRequested(const QString &portText);
+  void onFixedValuesRequested();
+  void onRandomValuesRequested();
+  void onClientConnected();
+  void onClientDisconnected();
 
 private:
-  void senden(const QList<int> &werte);
+  ServerModel *myModel;
+  ServerView *myView;
 
-  MesswertModel *model;
-  ServerWidget *view;
-  NetzwerkServer *netzwerk;
+  void sendValues(const QList<int> &values);
+  QString clientCountText() const;
 };
 
 #endif // SERVERCONTROLLER_H

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ClientWidget</class>
- <widget class="QWidget" name="ClientWidget">
+ <class>ClientView</class>
+ <widget class="QWidget" name="ClientView">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -13,42 +13,7 @@
   <property name="windowTitle">
    <string>Messwert Client</string>
   </property>
-  <widget class="QLabel" name="lblStatus">
-   <property name="geometry">
-    <rect>
-     <x>110</x>
-     <y>100</y>
-     <width>341</width>
-     <height>16</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Status: Nicht verbunden</string>
-   </property>
-  </widget>
-  <widget class="ChartWidget" name="chartWidget" native="true">
-   <property name="geometry">
-    <rect>
-     <x>9</x>
-     <y>165</y>
-     <width>782</width>
-     <height>346</height>
-    </rect>
-   </property>
-   <property name="sizePolicy">
-    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-     <horstretch>0</horstretch>
-     <verstretch>0</verstretch>
-    </sizepolicy>
-   </property>
-   <property name="minimumSize">
-    <size>
-     <width>400</width>
-     <height>250</height>
-    </size>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lblAdresse">
+  <widget class="QLabel" name="labelHost">
    <property name="geometry">
     <rect>
      <x>9</x>
@@ -61,7 +26,7 @@
     <string>Server Adresse:</string>
    </property>
   </widget>
-  <widget class="QLineEdit" name="edtAdresse">
+  <widget class="QLineEdit" name="edtHost">
    <property name="geometry">
     <rect>
      <x>100</x>
@@ -80,7 +45,7 @@
     <string>localhost</string>
    </property>
   </widget>
-  <widget class="QLabel" name="lblPort">
+  <widget class="QLabel" name="labelPort">
    <property name="geometry">
     <rect>
      <x>10</x>
@@ -112,7 +77,7 @@
     <string>12345</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="btnVerbinden">
+  <widget class="QPushButton" name="btnConnectServer">
    <property name="geometry">
     <rect>
      <x>10</x>
@@ -123,6 +88,54 @@
    </property>
    <property name="text">
     <string>Verbinden</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelMessages">
+   <property name="geometry">
+    <rect>
+     <x>220</x>
+     <y>9</y>
+     <width>64</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Meldungen:</string>
+   </property>
+  </widget>
+  <widget class="QPlainTextEdit" name="edtMessages">
+   <property name="geometry">
+    <rect>
+     <x>220</x>
+     <y>30</y>
+     <width>571</width>
+     <height>125</height>
+    </rect>
+   </property>
+   <property name="readOnly">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="ChartWidget" name="chartWidget" native="true">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>165</y>
+     <width>782</width>
+     <height>346</height>
+    </rect>
+   </property>
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+     <horstretch>0</horstretch>
+     <verstretch>0</verstretch>
+    </sizepolicy>
+   </property>
+   <property name="minimumSize">
+    <size>
+     <width>400</width>
+     <height>250</height>
+    </size>
    </property>
   </widget>
  </widget>

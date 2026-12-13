@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ServerWidget</class>
- <widget class="QWidget" name="ServerWidget">
+ <class>ServerView</class>
+ <widget class="QWidget" name="ServerView">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -13,46 +13,7 @@
   <property name="windowTitle">
    <string>Messwert Server</string>
   </property>
-  <widget class="QLabel" name="lblClients">
-   <property name="geometry">
-    <rect>
-     <x>120</x>
-     <y>60</y>
-     <width>114</width>
-     <height>16</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Verbundene Clients: 0</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lblMeldungen">
-   <property name="geometry">
-    <rect>
-     <x>9</x>
-     <y>173</y>
-     <width>64</width>
-     <height>16</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Meldungen:</string>
-   </property>
-  </widget>
-  <widget class="QPlainTextEdit" name="edtMeldungen">
-   <property name="geometry">
-    <rect>
-     <x>9</x>
-     <y>195</y>
-     <width>311</width>
-     <height>192</height>
-    </rect>
-   </property>
-   <property name="readOnly">
-    <bool>true</bool>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lblPort">
+  <widget class="QLabel" name="labelPort">
    <property name="geometry">
     <rect>
      <x>9</x>
@@ -84,7 +45,7 @@
     <string>12345</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="btnStarten">
+  <widget class="QPushButton" name="btnStartServer">
    <property name="geometry">
     <rect>
      <x>10</x>
@@ -97,7 +58,7 @@
     <string>Server starten</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="btnFesteWerte">
+  <widget class="QPushButton" name="btnFixedValues">
    <property name="geometry">
     <rect>
      <x>10</x>
@@ -110,7 +71,7 @@
     <string>100 feste Werte senden</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="btnZufallsWerte">
+  <widget class="QPushButton" name="btnRandomValues">
    <property name="geometry">
     <rect>
      <x>160</x>
@@ -121,6 +82,32 @@
    </property>
    <property name="text">
     <string>Zufallswerte senden (40 bis 100 Werte)</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelMessages">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>173</y>
+     <width>64</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Meldungen:</string>
+   </property>
+  </widget>
+  <widget class="QPlainTextEdit" name="edtMessages">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>195</y>
+     <width>541</width>
+     <height>215</height>
+    </rect>
+   </property>
+   <property name="readOnly">
+    <bool>true</bool>
    </property>
   </widget>
  </widget>

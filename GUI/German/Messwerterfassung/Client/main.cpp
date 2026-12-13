@@ -1,17 +1,14 @@
 #include <QApplication>
 #include "clientcontroller.h"
 #include "clientmodel.h"
-#include "clientwidget.h"
-#include "netzwerkclient.h"
+#include "clientview.h"
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[])
+{
   QApplication app(argc, argv);
-
-  ClientWidget view;
   ClientModel model;
-  NetzwerkClient netzwerk;
-  ClientController controller(&model, &view, &netzwerk);
-
+  ClientView view;
+  ClientController controller(&model, &view);
   view.show();
   return app.exec();
 }
