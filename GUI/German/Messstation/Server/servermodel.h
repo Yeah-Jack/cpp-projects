@@ -34,9 +34,9 @@ private slots:
   void onStationDisconnected();
 
 private:
-  static const int MAX_VALUES = 100;
-  static const int MIN_VALID = -50;
-  static const int MAX_VALID = 100;
+  const int MAX_VALUES = 100;
+  const int MIN_VALID = -50;
+  const int MAX_VALID = 100;
 
   QTcpServer *myServer;
   QTcpSocket *myStation;
