@@ -123,8 +123,7 @@ void StationController::onSendValueRequested(const QString &valueText) {
  * @brief Meldet, dass die Verbindung zum Server hergestellt ist
  */
 void StationController::onConnected() {
-  myView->showMessage("[Info] Verbunden. Jetzt die Messung starten oder einen "
-                      "Wert senden.");
+  myView->showMessage("[Info] Verbunden.");
 }
 
 /**

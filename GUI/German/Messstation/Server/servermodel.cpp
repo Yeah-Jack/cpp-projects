@@ -15,7 +15,7 @@ ServerModel::ServerModel(QObject *parent) : QObject(parent) {
 
 /**
  * @brief Startet den Server
- * @param port Port, auf dem der Server auf die Messstation wartet
+ * @param port Port, auf dem der Server läuft
  * @return true, wenn der Server läuft
  */
 bool ServerModel::start(int port) {
@@ -29,20 +29,20 @@ bool ServerModel::start(int port) {
 bool ServerModel::isRunning() const { return myServer->isListening(); }
 
 /**
- * @brief Gibt die Beschreibung des letzten Serverfehlers an
+ * @brief Gibt die Beschreibung des letzten Fehlers an
  * @return Der Fehlertext
  */
 QString ServerModel::errorString() const { return myServer->errorString(); }
 
 /**
- * @brief Gibt an, ob gerade eine Messstation verbunden ist
+ * @brief Gibt an, ob eine Messstation verbunden ist
  * @return true, wenn eine Messstation verbunden ist
  */
 bool ServerModel::hasStation() const { return myStation != nullptr; }
 
 /**
  * @brief Liefert die gespeicherten Messwerte
- * @return Liste mit den Messwerten, der älteste Wert steht vorne
+ * @return Liste mit den Messwerten
  */
 QList<int> ServerModel::values() const { return myValues; }
 
@@ -83,7 +83,7 @@ int ServerModel::maxValue() const {
 }
 
 /**
- * @brief Liefert den zuletzt empfangenen Messwert
+ * @brief Liefert den neusten Messwert
  * @return Der neueste Wert oder 0, wenn noch keine Werte da sind
  */
 int ServerModel::lastValue() const {
@@ -125,7 +125,7 @@ void ServerModel::onNewConnection() {
 }
 
 /**
- * @brief Wird aufgerufen, wenn Daten von der Messstation angekommen sind
+ * @brief Wird aufgerufen, wenn Daten angekommen sind
  */
 void ServerModel::onReadyRead() {
   if (myStation == nullptr) {

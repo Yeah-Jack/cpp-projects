@@ -1,7 +1,7 @@
 #include "chartwidget.h"
 
 /**
- * @brief Erstellt das Diagramm
+ * @brief Erstellt das Diagramm und initalizert die Min und Max Werte
  * @param parent Das Eltern-Widget
  */
 ChartWidget::ChartWidget(QWidget *parent) : QWidget(parent) {
@@ -10,7 +10,7 @@ ChartWidget::ChartWidget(QWidget *parent) : QWidget(parent) {
 }
 
 /**
- * @brief Übernimmt die Messwerte und lässt das Diagramm neu zeichnen
+ * @brief Übernimmt die Messwerte und zeichnet das Diagramm neu
  * @param values Die anzuzeigenden Messwerte
  * @param minValue Der kleinste Messwert
  * @param maxValue Der größte Messwert
@@ -25,8 +25,8 @@ void ChartWidget::setValues(const QList<int> &values, int minValue,
 }
 
 /**
- * @brief Zeichnet Rahmen, Beschriftung und die Linie der Messwerte
- * @param event Das Event (wird hier nicht gebraucht)
+ * @brief Zeichnet Rahmen und die Linie der Messwerte
+ * @param event Das Event
  */
 void ChartWidget::paintEvent(QPaintEvent *event) {
   QPainter painter(this);
@@ -54,9 +54,9 @@ void ChartWidget::paintEvent(QPaintEvent *event) {
   }
 
   painter.drawText(0, top - 10, left - 8, 20, Qt::AlignVCenter,
-                   QString::number(myMaxValue) + " °C");
+                   QString::number(myMaxValue));
   painter.drawText(0, bottom - 10, left - 8, 20, Qt::AlignVCenter,
-                   QString::number(myMinValue) + " °C");
+                   QString::number(myMinValue));
 
   painter.setRenderHint(QPainter::Antialiasing);
   painter.setPen(QPen(Qt::red, 2));

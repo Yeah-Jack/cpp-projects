@@ -50,8 +50,7 @@ void ServerController::onStartRequested(const QString &portText) {
     return;
   }
 
-  myView->showMessage("[Info] Server läuft auf Port " + QString::number(port) +
-                      ". Warte auf die Messstation ...");
+  myView->showMessage("[Info] Server läuft auf Port " + QString::number(port));
 }
 
 /**
@@ -67,7 +66,7 @@ void ServerController::onClearRequested() {
  * @brief Meldet, dass sich die Messstation verbunden hat
  */
 void ServerController::onStationConnected() {
-  myView->showMessage("[Info] Messstation verbunden. Warte auf Messwerte ...");
+  myView->showMessage("[Info] Messstation verbunden.");
 }
 
 /**
@@ -82,7 +81,7 @@ void ServerController::onStationDisconnected() {
  */
 void ServerController::onStationRejected() {
   myView->showError("Eine zweite Messstation wollte sich verbinden und wurde "
-                    "abgelehnt. Es ist nur eine Messstation erlaubt.");
+                    "abgelehnt, weil nur eine Messstation erlaubt ist.");
 }
 
 /**
@@ -91,9 +90,9 @@ void ServerController::onStationRejected() {
  */
 void ServerController::onValuesReceived(int count) {
   updateValues();
-  myView->showMessage("[Messwert] " + QString::number(count) +
-                      " Wert(e) empfangen, aktuell " +
-                      QString::number(myModel->lastValue()) + " °C");
+  myView->showMessage(
+      "[Messwert] " + QString::number(count) +
+      " Wert empfangen: " + QString::number(myModel->lastValue()));
 }
 
 /**
