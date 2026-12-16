@@ -2,7 +2,7 @@
 #include "ui_stationview.h"
 
 /**
- * @brief Erstellt die Oberfläche und verbindet die Buttons
+ * @brief Erstellt die View
  * @param parent Das Eltern-Widget
  */
 StationView::StationView(QWidget *parent)
@@ -22,7 +22,7 @@ StationView::StationView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche
+ * @brief Löscht die View
  */
 StationView::~StationView() { delete ui; }
 

@@ -125,7 +125,7 @@ void ServerController::onClientRejected() {
 }
 
 /**
- * @brief Erzeugt einen Text, wie viele Clients verbunden sind
+ * @brief Erstellt einen Text, wie viele Clients verbunden sind
  * @return Text mit der aktuellen und der maximalen Anzahl an Clients
  */
 QString ServerController::clientCountText() const {

@@ -25,7 +25,7 @@ void ChartWidget::setValues(const QList<int> &values, int minValue,
 }
 
 /**
- * @brief Zeichnet Rahmen, Beschriftung und Linie
+ * @brief Zeichnet Rahmen, Beschriftung und die Linie
  * @param event Das Event
  */
 void ChartWidget::paintEvent(QPaintEvent *event) {

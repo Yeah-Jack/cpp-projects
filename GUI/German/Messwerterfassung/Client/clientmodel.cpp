@@ -18,7 +18,7 @@ ClientModel::ClientModel(QObject *parent) : QObject(parent) {
 }
 
 /**
- * @brief Startet den Verbindungsaufbau zum Server
+ * @brief Startet die Verbindung zum Server
  * @param host Adresse des Servers
  * @param port Port des Servers
  */

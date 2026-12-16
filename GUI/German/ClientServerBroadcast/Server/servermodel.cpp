@@ -146,7 +146,7 @@ void ServerModel::rejectClient(QTcpSocket *socket) {
 
 /**
  * @brief Schickt eine Nachricht an alle verbundenen Clients
- * @param message Die fertige Nachricht mit Absender
+ * @param message Die Nachricht mit Absender
  * @param exceptClient Der Absender bekommt die Nachricht nicht
  */
 void ServerModel::sendToAll(const QString &message, QTcpSocket *exceptClient) {

@@ -2,7 +2,7 @@
 #include "ui_serverview.h"
 
 /**
- * @brief Baut das Fenster auf und verbindet die Buttons
+ * @brief Erstellt die View
  * @param parent Das Eltern-Widget
  */
 ServerView::ServerView(QWidget *parent)
@@ -18,7 +18,7 @@ ServerView::ServerView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche
+ * @brief Löscht die View
  */
 ServerView::~ServerView() { delete ui; }
 

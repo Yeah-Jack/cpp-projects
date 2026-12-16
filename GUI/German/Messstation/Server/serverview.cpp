@@ -2,7 +2,7 @@
 #include "ui_serverview.h"
 
 /**
- * @brief Erstellt die Oberfläche und verbindet die Buttons
+ * @brief Erstellt die View
  * @param parent Das Eltern-Widget
  */
 ServerView::ServerView(QWidget *parent)
@@ -16,7 +16,7 @@ ServerView::ServerView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche
+ * @brief Löscht die View
  */
 ServerView::~ServerView() { delete ui; }
 
@@ -43,8 +43,8 @@ void ServerView::showError(const QString &message) {
  * @param maxValue Der größte Messwert
  * @param lastValue Der neueste Messwert
  */
-void ServerView::showValues(
-    const QList<int> &values, int minValue, int maxValue) {
+void ServerView::showValues(const QList<int> &values, int minValue,
+                            int maxValue) {
   ui->chartWidget->setValues(values, minValue, maxValue);
 }
 

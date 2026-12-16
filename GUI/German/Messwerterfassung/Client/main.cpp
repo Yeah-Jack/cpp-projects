@@ -1,10 +1,9 @@
-#include <QApplication>
 #include "clientcontroller.h"
 #include "clientmodel.h"
 #include "clientview.h"
+#include <QApplication>
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
   QApplication app(argc, argv);
   ClientModel model;
   ClientView view;

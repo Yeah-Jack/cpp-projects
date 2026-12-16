@@ -18,7 +18,7 @@ ClientModel::ClientModel(QObject *parent) : QObject(parent) {
 /**
  * @brief Startet den Verbindungsaufbau zum Server
  * @param host Adresse des Servers
- * @param port Port des Servers (1 bis 65535)
+ * @param port Port des Servers
  */
 void ClientModel::connectToServer(const QString &host, int port) {
   mySocket->connectToHost(host, port);

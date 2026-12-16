@@ -2,7 +2,7 @@
 #include "ui_clientview.h"
 
 /**
- * @brief Erstellt die Oberfläche und verbindet die Buttons
+ * @brief Erstellt die View
  * @param parent Das Eltern-Widget
  */
 ClientView::ClientView(QWidget *parent)
@@ -19,7 +19,7 @@ ClientView::ClientView(QWidget *parent)
 }
 
 /**
- * @brief Löscht die Oberfläche
+ * @brief Löscht die View
  */
 ClientView::~ClientView() { delete ui; }
 

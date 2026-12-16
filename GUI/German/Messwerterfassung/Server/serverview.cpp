@@ -2,7 +2,7 @@
 #include "ui_serverview.h"
 
 /**
- * @brief Erstellt die View und verbindet die Buttons
+ * @brief Erstellt die View
  * @param parent Das Eltern-Widget
  */
 ServerView::ServerView(QWidget *parent)
@@ -41,9 +41,7 @@ void ServerView::showError(const QString &message) {
 /**
  * @brief Reicht einen Klick auf "Server starten" an den Controller weiter
  */
-void ServerView::onStartClicked() {
-  emit startRequested(ui->edtPort->text());
-}
+void ServerView::onStartClicked() { emit startRequested(ui->edtPort->text()); }
 
 /**
  * @brief Reicht einen Klick auf "100 feste Werte senden" an den Controller
